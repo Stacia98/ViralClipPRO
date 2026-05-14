@@ -1,0 +1,115 @@
+{
+  "Comment": "Nova Viral Moments Pipeline - Multi-Lambda Architecture",
+  "StartAt": "NovaOrchestrator",
+  "States": {
+    "NovaOrchestrator": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "nova-orchestrator",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.orchestrator_result",
+      "OutputPath": "$.orchestrator_result.Payload",
+      "Next": "AnchorResolver",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "AnchorResolver": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "anchor-resolver",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.resolver_result",
+      "OutputPath": "$.resolver_result.Payload",
+      "Next": "MomentValidator",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "MomentValidator": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "moment-validator",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.validator_result",
+      "OutputPath": "$.validator_result.Payload",
+      "Next": "ConfidenceScorer",
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "ConfidenceScorer": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "confidence-scorer",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.scorer_result",
+      "OutputPath": "$.scorer_result.Payload",
+      "End": true,
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "HandleError",
+          "ResultPath": "$.error"
+        }
+      ]
+    },
+    "HandleError": {
+      "Type": "Fail",
+      "Cause": "Pipeline execution failed",
+      "Error": "PipelineError"
+    }
+  }
+}

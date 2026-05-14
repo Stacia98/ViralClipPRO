@@ -1,0 +1,55 @@
+Video to Audio Conversion Pipeline Deployment Guide
+=====================================================
+
+Overview: Create a pipeline that converts videos uploaded to S3 bucket to audio using Lambda and FFmpeg.
+
+Deployment Steps:
+1. Create S3 buckets:
+   - Input bucket (for video uploads)
+   - Output bucket (for converted audio)
+
+2. Create Lambda function (lambda_function.py):
+   - Python 3.9 runtime
+   - FFmpeg integration for video conversion
+   - Converts videos to MP3 format (192k bitrate, 44.1kHz)
+   - Supports multiple video formats: .mp4, .avi, .mov, .mkv, .wmv, .flv, .webm
+
+3. Create IAM role (VideoConverterLambdaRole):
+   - Basic Lambda execution permissions
+   - S3 read access to input bucket
+   - S3 write access to output bucket
+
+4. Configure S3 event trigger:
+   - Triggers Lambda on video file uploads
+   - Add Lambda invoke permissions for S3
+
+5. Create deployment and test scripts:
+   - deploy.sh: Automated deployment script
+   - test_pipeline.sh: Pipeline testing script
+   - README.md: Documentation
+
+Generic Deployment Commands:
+- Create input bucket (replace YOUR_BUCKET_NAME)
+- Create output bucket (replace YOUR_BUCKET_NAME)
+- Create IAM role with appropriate permissions
+- Deploy Lambda function with environment variables
+- Configure S3 bucket notifications to trigger Lambda
+- Set environment variables for bucket names
+
+Pipeline Status: Template Ready for Deployment
+
+Usage:
+1. Set AWS credentials and environment variables
+2. Run deploy.sh with your bucket names
+3. Upload video to input bucket
+4. Monitor Lambda logs for processing
+5. Check output bucket for audio files
+
+For detailed setup, see SETUP.md in project root.
+
+- requirements.txt (Dependencies)
+- deploy.yaml (CloudFormation template)
+- deploy.sh (Deployment script)
+- test_pipeline.sh (Test script)
+- README.md (Documentation)
+- deployment.txt (This log)

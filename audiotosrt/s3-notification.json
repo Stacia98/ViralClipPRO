@@ -1,0 +1,38 @@
+{
+  "LambdaFunctionConfigurations": [
+    {
+      "Id": "AudioUploadTrigger",
+      "LambdaFunctionArn": "arn:aws:lambda:AWS_REGION:AWS_ACCOUNT_ID:function:S3AudioTrigger",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "suffix",
+              "Value": ".mp3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "AudioUploadTriggerWav",
+      "LambdaFunctionArn": "arn:aws:lambda:AWS_REGION:AWS_ACCOUNT_ID:function:S3AudioTrigger",
+      "Events": [
+        "s3:ObjectCreated:*"
+      ],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            {
+              "Name": "suffix",
+              "Value": ".wav"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

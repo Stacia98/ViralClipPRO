@@ -1,0 +1,59 @@
+{
+  "Comment": "Video processing pipeline with built-in transcript polling",
+  "StartAt": "ProcessVideo",
+  "States": {
+    "ProcessVideo": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::ecs:runTask",
+      "Parameters": {
+        "TaskDefinition": "video-processor",
+        "Cluster": "video-processing-cluster",
+        "LaunchType": "FARGATE",
+        "NetworkConfiguration": {
+          "AwsvpcConfiguration": {
+            "Subnets": [
+              "YOUR_SUBNET_ID"
+            ],
+            "SecurityGroups": [
+              "YOUR_SECURITY_GROUP_ID"
+            ],
+            "AssignPublicIp": "ENABLED"
+          }
+        },
+        "Overrides": {
+          "ContainerOverrides": [
+            {
+              "Name": "video-processor",
+              "Environment": [
+                {
+                  "Name": "VIDEO_KEY",
+                  "Value.$": "$.detail.object.key"
+                },
+                {
+                  "Name": "TRANSCRIPT_BUCKET",
+                  "Value": "YOUR_TRANSCRIPT_BUCKET"
+                },
+                {
+                  "Name": "OUTPUT_BUCKET",
+                  "Value": "YOUR_OUTPUT_BUCKET"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "TimeoutSeconds": 1200,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.TaskFailed"
+          ],
+          "IntervalSeconds": 60,
+          "MaxAttempts": 1,
+          "BackoffRate": 2.0
+        }
+      ],
+      "End": true
+    }
+  }
+}

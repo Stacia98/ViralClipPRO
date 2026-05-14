@@ -1,0 +1,25 @@
+{
+  "Comment": "Audio to SRT transcription pipeline",
+  "StartAt": "StartTranscriptionJob",
+  "States": {
+    "StartTranscriptionJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:transcribe:startTranscriptionJob",
+      "Parameters": {
+        "TranscriptionJobName.$": "$.jobName",
+        "IdentifyLanguage": true,
+        "Media": {
+          "MediaFileUri.$": "$.audioUri"
+        },
+        "OutputBucketName": "YOUR_SRT_BUCKET",
+        "Subtitles": {
+          "Formats": ["srt"]
+        },
+        "Settings": {
+          "ShowSpeakerLabels": false
+        }
+      },
+      "End": true
+    }
+  }
+}

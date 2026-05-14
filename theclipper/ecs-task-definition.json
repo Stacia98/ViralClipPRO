@@ -1,0 +1,38 @@
+{
+  "family": "video-processor",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/videoProcessorTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "video-processor",
+      "image": "ACCOUNT_ID.dkr.ecr.REGION.amazonaws.com/video-processor:latest",
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/video-processor",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "environment": [
+        {
+          "name": "UPLOAD_BUCKET",
+          "value": "YOUR_UPLOAD_BUCKET"
+        },
+        {
+          "name": "TRANSCRIPT_BUCKET", 
+          "value": "YOUR_TRANSCRIPT_BUCKET"
+        },
+        {
+          "name": "OUTPUT_BUCKET",
+          "value": "YOUR_CLIPS_BUCKET"
+        }
+      ]
+    }
+  ]
+}

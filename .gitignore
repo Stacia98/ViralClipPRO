@@ -1,0 +1,99 @@
+# Environment variables - NEVER commit these
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# AWS credentials
+aws_credentials
+.aws/credentials
+.aws/config
+
+# API Keys and secrets
+*.key
+*.pem
+*_private_key
+private_key
+
+# Node dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Build outputs
+build/
+dist/
+.next/
+out/
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# FFmpeg binaries
+ffmpeg-7.0.2-amd64-static/
+merger/ffmpeg-layer/
+merger/ffmpeg-7.0.2-amd64-static/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# AWS deployment artifacts
+*.zip
+*.tar.gz
+*.tar
+deployment-package/
+
+# Context and debug files
+context.txt
+debug/
+
+# Test outputs
+test_output/
+test_results/
+
+# Markdown files (except root README)
+*.md
+!/README.md
+
+# Frontend compiled output
+frontend/build/
+
+# Frontend env files
+frontend/.env
+frontend/.env.*
+
+# Google verification files
+google*.html
